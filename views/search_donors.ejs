@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<h4 class="mb-4"><i class="fa-solid fa-magnifying-glass text-danger"></i> Search Donors</h4>
+
+<form method="GET" action="/donors/search" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <select name="bloodGroup" class="form-select">
+            <option value="">-- All Blood Groups --</option>
+            <% bloodGroups.forEach(bg => { %>
+                <option value="<%= bg %>" <%= selectedBloodGroup === bg ? 'selected' : '' %>><%= bg %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="location" class="form-control" placeholder="Location / City" value="<%= selectedLocation %>">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-danger w-100"><i class="fa-solid fa-filter"></i> Filter</button>
+    </div>
+    <div class="col-md-2">
+        <a href="/donors/search" class="btn btn-outline-secondary w-100">Reset</a>
+    </div>
+</form>
+
+<div class="row g-3">
+    <% if (donors.length === 0) { %>
+        <p class="text-muted">No donors found.</p>
+    <% } else { %>
+        <% donors.forEach(d => { %>
+            <div class="col-md-4">
+                <div class="card donor-card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="mb-0"><%= d.name %></h5>
+                        <span class="badge badge-blood"><%= d.bloodGroup %></span>
+                    </div>
+                    <p class="mb-1"><i class="fa-solid fa-location-dot text-danger"></i> <%= d.location %></p>
+                    <p class="mb-1"><i class="fa-solid fa-phone text-danger"></i> <%= d.phone %></p>
+                    <% if (d.lastDonationDate) { %>
+                        <p class="mb-0 text-muted small">Last donated: <%= d.lastDonationDate.toISOString().split('T')[0] %></p>
+                    <% } %>
+                </div>
+            </div>
+        <% }) %>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

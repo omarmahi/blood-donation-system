@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4><i class="fa-solid fa-gauge text-danger"></i> Admin Dashboard</h4>
+    <span>Welcome, <b><%= adminUsername %></b> | <a href="/admin/logout">Logout</a></span>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card text-center p-3">
+            <i class="fa-solid fa-users fa-2x text-danger mb-2"></i>
+            <h4><%= totalDonors %></h4>
+            <p class="text-muted mb-0">Total Donors</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center p-3">
+            <i class="fa-solid fa-hourglass-half fa-2x text-warning mb-2"></i>
+            <h4><%= pendingRequests %></h4>
+            <p class="text-muted mb-0">Pending Requests</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center p-3">
+            <i class="fa-solid fa-circle-check fa-2x text-success mb-2"></i>
+            <h4><%= approvedRequests %></h4>
+            <p class="text-muted mb-0">Approved</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center p-3">
+            <i class="fa-solid fa-circle-xmark fa-2x text-danger mb-2"></i>
+            <h4><%= rejectedRequests %></h4>
+            <p class="text-muted mb-0">Rejected</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5><i class="fa-solid fa-list-check text-danger"></i> Manage Requests</h5>
+            <p class="text-muted">View all blood requests and approve or reject them.</p>
+            <a href="/admin/requests" class="btn btn-danger mt-auto">Manage</a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5><i class="fa-solid fa-users-gear text-danger"></i> Manage Donors</h5>
+            <p class="text-muted">View registered donors and remove any if needed.</p>
+            <a href="/admin/donors" class="btn btn-danger mt-auto">Manage</a>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

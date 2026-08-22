@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-4 shadow-sm">
+            <h4 class="mb-3"><i class="fa-solid fa-hand-holding-heart text-danger"></i> Donor Registration Form</h4>
+            <form method="POST" action="/donors/register">
+                <div class="mb-3">
+                    <label class="form-label">Full Name *</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Blood Group *</label>
+                        <select name="bloodGroup" class="form-select" required>
+                            <option value="">-- Select --</option>
+                            <% bloodGroups.forEach(bg => { %>
+                                <option value="<%= bg %>"><%= bg %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Location / City *</label>
+                        <input type="text" name="location" class="form-control" placeholder="e.g. Dhaka" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+    <label class="form-label">Phone Number *</label>
+    <input type="tel" name="phone" class="form-control"
+           pattern="^01[3-9][0-9]{8}$"
+           maxlength="11"
+           placeholder="e.g. 01712345678"
+           title="Enter a valid 11-digit phone number, e.g. 01712345678"
+           required>
+    <div class="form-text">11-digit number, e.g. 01712345678</div>
+</div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email (optional)</label>
+                        <input type="email" name="email" class="form-control">
+                    </div>
+                </div>
+                <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="neverDonated" name="neverDonated" onchange="toggleDonationDate()">
+    <label class="form-check-label" for="neverDonated">I have never donated blood before (first time donor)</label>
+</div>
+<div class="mb-3" id="donationDateWrapper">
+    <label class="form-label">Last Donation Date *</label>
+    <input type="date" name="lastDonationDate" id="lastDonationDate" class="form-control" required>
+</div>
+
+<script>
+function toggleDonationDate() {
+    const checkbox = document.getElementById('neverDonated');
+    const wrapper = document.getElementById('donationDateWrapper');
+    const dateInput = document.getElementById('lastDonationDate');
+
+    if (checkbox.checked) {
+        wrapper.style.display = 'none';
+        dateInput.required = false;
+        dateInput.value = '';
+    } else {
+        wrapper.style.display = 'block';
+        dateInput.required = true;
+    }
+}
+</script>
+                <button type="submit" class="btn btn-danger w-100">Register</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

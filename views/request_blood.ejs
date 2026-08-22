@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card p-4 shadow-sm">
+            <h4 class="mb-3"><i class="fa-solid fa-file-medical text-danger"></i> Submit a Blood Request</h4>
+            <form method="POST" action="/requests/new">
+                <div class="mb-3">
+                    <label class="form-label">Patient Name *</label>
+                    <input type="text" name="patientName" class="form-control" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Blood Group Needed *</label>
+                        <select name="bloodGroup" class="form-select" required>
+                            <option value="">-- Select --</option>
+                            <% bloodGroups.forEach(bg => { %>
+                                <option value="<%= bg %>"><%= bg %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Units Needed</label>
+                        <input type="number" name="unitsNeeded" class="form-control" value="1" min="1">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Hospital Name *</label>
+                    <input type="text" name="hospitalName" class="form-control" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Location / City *</label>
+                        <input type="text" name="location" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+    <label class="form-label">Contact Number *</label>
+    <input type="tel" name="contactNumber" class="form-control"
+           pattern="^01[3-9][0-9]{8}$"
+           maxlength="11"
+           placeholder="e.g. 01712345678"
+           title="Enter a valid 11-digit phone number, e.g. 01712345678"
+           required>
+    <div class="form-text">11-digit number, e.g. 01712345678</div>
+</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Additional Info (optional)</label>
+                    <textarea name="message" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger w-100">Submit Request</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

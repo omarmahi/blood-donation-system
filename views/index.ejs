@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+
+<div class="hero text-center mb-5">
+    <h1><i class="fa-solid fa-droplet"></i> Donate Blood, Save a Life</h1>
+    <p class="lead mb-4">Register as a donor in seconds, or post a request when blood is urgently needed.</p>
+    <a href="/donors/register" class="btn btn-light btn-lg me-2"><i class="fa-solid fa-hand-holding-heart"></i> Become a Donor</a>
+    <a href="/requests/new" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-triangle-exclamation"></i> Need Blood</a>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card stat-card text-center p-4">
+            <i class="fa-solid fa-users fa-2x text-danger mb-2"></i>
+            <h3><%= totalDonors %></h3>
+            <p class="text-muted mb-0">Registered Donors</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card text-center p-4">
+            <i class="fa-solid fa-hourglass-half fa-2x text-warning mb-2"></i>
+            <h3><%= pendingRequests %></h3>
+            <p class="text-muted mb-0">Pending Requests</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card text-center p-4">
+            <i class="fa-solid fa-circle-check fa-2x text-success mb-2"></i>
+            <h3><%= approvedRequests %></h3>
+            <p class="text-muted mb-0">Approved Requests</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card donor-card p-4 h-100">
+            <h5><i class="fa-solid fa-user-plus text-danger"></i> 1. Donor Registration</h5>
+            <p class="text-muted">Add your name, blood group, and location so people can find you when it matters.</p>
+            <a href="/donors/register" class="btn btn-danger mt-auto">Register Now</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card donor-card p-4 h-100">
+            <h5><i class="fa-solid fa-magnifying-glass text-danger"></i> 2. Search Donors</h5>
+            <p class="text-muted">Filter by blood group and location to quickly find a nearby donor.</p>
+            <a href="/donors/search" class="btn btn-danger mt-auto">Search</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card donor-card p-4 h-100">
+            <h5><i class="fa-solid fa-file-medical text-danger"></i> 3. Request Blood</h5>
+            <p class="text-muted">Submit patient details. Once an admin approves it, it appears on the public list.</p>
+            <a href="/requests/new" class="btn btn-danger mt-auto">Request Now</a>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

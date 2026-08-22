@@ -1,0 +1,138 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: #fbf7f7;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.page-content {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+}
+
+.hero {
+    background: linear-gradient(135deg, #b71c1c, #e53935);
+    color: #fff;
+    border-radius: 12px;
+    padding: 50px 30px;
+}
+
+.hero h1 {
+    font-weight: 700;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: transform 0.15s ease-in-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.donor-card, .request-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.badge-blood {
+    background-color: #c62828;
+    font-size: 1rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.status-pending { color: #b8860b; font-weight: 600; }
+.status-approved { color: #198754; font-weight: 600; }
+.status-rejected { color: #dc3545; font-weight: 600; }
+
+.btn-danger {
+    background-color: #c62828;
+    border-color: #c62828;
+}
+
+.btn-danger:hover {
+    background-color: #a41f1f;
+    border-color: #a41f1f;
+}
+
+/* ===== Navbar ===== */
+.navbar-custom {
+    background: linear-gradient(90deg, #e53935, #ef5350 60%, #e53935);
+    box-shadow: 0 3px 14px rgba(229, 57, 53, 0.22);
+    padding: 0.85rem 0;
+}
+
+.navbar-custom .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 2rem;
+}
+
+.navbar-custom .navbar-brand i {
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.navbar-nav {
+    gap: 8px;
+}
+
+.nav-link-pill {
+    padding: 8px 18px !important;
+    border-radius: 50px;
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.nav-link-pill:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff !important;
+    transform: translateY(-1px);
+}
+
+.nav-link-pill.active {
+    background: rgba(255, 255, 255, 0.3);
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.nav-link-admin {
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    margin-left: 10px;
+}
+
+.nav-link-admin:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 991px) {
+    .navbar-nav {
+        gap: 4px;
+        margin-top: 10px;
+    }
+    .nav-link-admin {
+        margin-left: 0;
+        margin-top: 6px;
+        display: inline-block;
+    }
+}
