@@ -32,23 +32,25 @@
                     <td><%= d.email || '-' %></td>
                     <td>
                         <% if (d.lastDonationDate) { %>
-                            <%= d.lastDonationDate.toISOString().split('T')[0] %>
+                            <%= new Date(d.lastDonationDate).toISOString().split('T')[0] %>
                         <% } else { %>
                             <span class="text-muted">Never donated</span>
                         <% } %>
                     </td>
                     <td>
-                        <% if (d.available) { %>
-                            <span class="status-approved">Available</span>
+                        <% if (d.eligible) { %>
+                            <span class="status-approved">✅ Available</span>
                         <% } else { %>
-                            <span class="status-rejected">Unavailable</span>
+                            <span class="status-pending">⏳ From <%= d.eligibleFrom.toISOString().split('T')[0] %></span>
                         <% } %>
                     </td>
                     <td>
                         <div class="d-flex gap-1">
-                            <form method="POST" action="/admin/donors/<%= d._id %>/toggle" class="d-inline">
-                                <button class="btn btn-sm btn-outline-secondary" type="submit">Toggle</button>
-                            </form>
+                            <% if (d.eligible) { %>
+                                <form method="POST" action="/admin/donors/<%= d._id %>/mark-donated" class="d-inline" onsubmit="return confirm('Mark this donor as donated today? This will start their 90-day cooldown.');">
+                                    <button class="btn btn-sm btn-success" type="submit">🩸 Donated Today</button>
+                                </form>
+                            <% } %>
                             <form method="POST" action="/admin/donors/<%= d._id %>/delete" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this donor?');">
                                 <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
                             </form>

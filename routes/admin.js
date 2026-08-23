@@ -5,6 +5,7 @@ const Admin = require('../models/Admin');
 const Donor = require('../models/Donor');
 const BloodRequest = require('../models/BloodRequest');
 const { requireAdminLogin, setFlash } = require('../middleware/auth');
+const { getEligibility } = require('../utils/donorUtils');
 
 // ---------- LOGIN ----------
 router.get('/login', (req, res) => {
@@ -99,7 +100,14 @@ router.post('/requests/:id/delete', requireAdminLogin, async (req, res) => {
 // ---------- MANAGE DONORS ----------
 router.get('/donors', requireAdminLogin, async (req, res) => {
   try {
-    const donors = await Donor.find().sort({ createdAt: -1 });
+    const donorsRaw = await Donor.find().sort({ createdAt: -1 });
+
+    
+    const donors = donorsRaw.map(d => {
+      const { eligible, eligibleFrom } = getEligibility(d.lastDonationDate);
+      return { ...d.toObject(), eligible, eligibleFrom };
+    });
+
     res.render('admin/manage_donors', {
       pageTitle: 'Manage Donors',
       donors
@@ -110,13 +118,9 @@ router.get('/donors', requireAdminLogin, async (req, res) => {
   }
 });
 
-router.post('/donors/:id/toggle', requireAdminLogin, async (req, res) => {
-  const donor = await Donor.findById(req.params.id);
-  if (donor) {
-    donor.available = !donor.available;
-    await donor.save();
-    setFlash(req, 'success', 'Donor status updated.');
-  }
+router.post('/donors/:id/mark-donated', requireAdminLogin, async (req, res) => {
+  await Donor.findByIdAndUpdate(req.params.id, { lastDonationDate: new Date() });
+  setFlash(req, 'success', 'Donor marked as donated today. 90-day cooldown started.');
   res.redirect('/admin/donors');
 });
 
